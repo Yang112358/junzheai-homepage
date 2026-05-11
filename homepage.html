@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浚哲AI | junzheai.com - 探索智慧本源</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --text-color: #f2f2f2;
+            --accent-color-1: #00e5ff; /* 霓虹蓝 */
+            --accent-color-2: #ff007f; /* 霓虹粉 */
+            --accent-color-3: #ffcc00; /* 金色 */
+            --card-bg: #1a1a1a;
+            --font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-family-mono: 'Fira Code', monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 粒子背景 (用 CSS 和 JS 实现) */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        header {
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-color);
+            text-decoration: none;
+            font-family: var(--font-family-mono);
+            background: linear-gradient(90deg, var(--accent-color-1), var(--accent-color-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color-1);
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 5%;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            font-family: var(--font-family-mono);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* 标题上的霓虹光效 */
+        .hero h1::after {
+            content: "JunZheAI.com";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            color: var(--accent-color-1);
+            z-index: -1;
+            filter: blur(15px);
+            opacity: 0.8;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            padding: 4rem 0;
+        }
+
+        .philosophy h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--accent-color-3);
+            font-family: var(--font-family-mono);
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        /* 卡片 */
+        .phi-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .phi-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color-1);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+        }
+
+        /* 卡片上的粒子效果占位符 */
+        .phi-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.03) 10%, transparent 10%),
+                        radial-gradient(circle, rgba(255, 0, 127, 0.03) 10%, transparent 10%);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            animation: particleAnimation 10s linear infinite;
+        }
+
+        @keyframes particleAnimation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 核心汉字 */
+        .phi-char {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color-3);
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            font-family: 'Noto Serif SC', serif; /* 使用衬线体增加古典感 */
+        }
+
+        /* AI 概念解释 */
+        .phi-ai {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        /* 古籍释义 */
+        .phi-classic {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.5;
+        }
+
+        footer {
+            padding: 1.5rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        .github-link {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-family: var(--font-family-mono);
+            transition: color 0.3s;
+        }
+
+        .github-link:hover {
+            color: var(--text-color);
+        }
+
+        /* 响应式媒体查询 */
+        @media (max-width: 1024px) {
+            .philosophy-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .phi-char {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+    <!-- 引入衬线体字体包以展示古典感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+
+    <header>
+        <a href="https://junzheai.com" class="logo">junzheai.com</a>
+        <nav class="nav-links">
+            <a href="https://docs.junzheai.com">文档中心</a>
+            <a href="https://api.junzheai.com">API 网关</a>
+            <a href="https://blog.junzheai.com">博客与成果</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>JunZheAI.com</h1>
+            <p>基于开源基础设施架构，致力于探寻人工智能的底层规律与“涌现能力”，在海量数据中疏浚、衍生核心智能。</p>
+        </section>
+
+        <section id="philosophy" class="philosophy">
+            <h2>核心架构理念</h2>
+            <div class="philosophy-grid">
+
+                <div class="phi-card">
+                    <div class="phi-char">浚</div>
+                    <p class="phi-ai">深度疏浚与涌现。</p>
+                    <p class="phi-classic">“濬”：疏通源泉。对应大模型的参数疏浚与底层涌现能力。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">哲</div>
+                    <p class="phi-ai">敏锐逻辑与推理。</p>
+                    <p class="phi-classic">“哲”：知也，智也。指AI在处理复杂数据中的逻辑判断、思维链与深刻洞察。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">文</div>
+                    <p class="phi-ai">智慧生成与表达。</p>
+                    <p class="phi-classic">“文”：纹理、文学。隐喻Generative AI从海量数据中生成文本、图像的生成与衍生过程。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">明</div>
+                    <p class="phi-ai">透明解释与可靠。</p>
+                    <p class="phi-classic">“明”：日月之光。象征着AI模型可解释性、伦理安全与输出的清晰一致性。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">温</div>
+                    <p class="phi-ai">友好协作与对齐。</p>
+                    <p class="phi-classic">“温”：温和、仁爱。象征着AI与人类意图对齐（Alignment）及其安全协作。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">恭</div>
+                    <p class="phi-ai">稳健部署与容错。</p>
+                    <p class="phi-classic">“恭”：严谨、恭敬。对应大规模分布式算力节点间的严密协议、负载均衡与稳健性。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">允</div>
+                    <p class="phi-ai">诚信输出与准确。</p>
+                    <p class="phi-classic">“允”：诚信、真实。隐喻AI模型在事实性核查上的准确性、低幻觉率。</p>
+                </div>
+
+                <div class="phi-card">
+                    <div class="phi-char">塞</div>
+                    <p class="phi-ai">泛在应用与充盈。</p>
+                    <p class="phi-classic">“塞”：充满、充盈。指核心智能在边缘硬件、跨行业场景下的泛在化应用。</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 JunZhe AI (Dayan Venture). All rights reserved.</p>
+        <a href="https://github.com/dayan-ventures/junzheai-homepage" class="github-link">GitHub 仓库</a>
+    </footer>
+
+    <!-- 引入 particles.js 用于粒子背景效果 (静态 CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        /* 粒子背景配置 */
+        particlesJS("particles-js", {
+          "particles": {
+            "number": {
+              "value": 80,
+              "density": {
+                "enable": true,
+                "value_area": 800
+              }
+            },
+            "color": {
+              "value": ["#00e5ff", "#ff007f", "#ffcc00"] /* 使用霓虹蓝、霓虹粉和金色 */
+            },
+            "shape": {
+              "type": "circle",
+              "stroke": {
+                "width": 0,
+                "color": "#000000"
+              },
+              "polygon": {
+                "nb_sides": 5
+              }
+            },
+            "opacity": {
+              "value": 0.3,
+              "random": false,
+              "anim": {
+                "enable": false,
+                "speed": 1,
+                "opacity_min": 0.1,
+                "sync": false
+              }
+            },
+            "size": {
+              "value": 2,
+              "random": true,
+              "anim": {
+                "enable": false,
+                "speed": 40,
+                "size_min": 0.1,
+                "sync": false
+              }
+            },
+            "line_linked": {
+              "enable": true,
+              "distance": 150,
+              "color": "#ffffff",
+              "opacity": 0.1,
+              "width": 1
+            },
+            "move": {
+              "enable": true,
+              "speed": 2,
+              "direction": "none",
+              "random": false,
+              "straight": false,
+              "out_mode": "out",
+              "bounce": false,
+              "attract": {
+                "enable": false,
+                "rotateX": 600,
+                "rotateY": 1200
+              }
+            }
+          },
+          "interactivity": {
+            "detect_on": "canvas",
+            "events": {
+              "onhover": {
+                "enable": true,
+                "mode": "grab"
+              },
+              "onclick": {
+                "enable": true,
+                "mode": "push"
+              },
+              "resize": true
+            },
+            "mode": {
+              "grab": {
+                "distance": 140,
+                "line_linked": {
+                  "opacity": 0.3
+                }
+              },
+              "bubble": {
+                "distance": 400,
+                "size": 40,
+                "duration": 2,
+                "opacity": 8,
+                "speed": 3
+              },
+              "repulse": {
+                "distance": 200,
+                "duration": 0.4
+              },
+              "push": {
+                "particles_nb": 4
+              },
+              "remove": {
+                "particles_nb": 2
+              }
+            }
+          },
+          "retina_detect": true
+        });
+    </script>
+</body>
+</html>
